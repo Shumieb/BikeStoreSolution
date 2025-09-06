@@ -20,7 +20,7 @@ namespace BikeStore.Models
         public  int? Year { get; set; }
 
         [DataType(DataType.Currency)]
-        [Column(TypeName ="decimal(18, 2")]
+        [Column(TypeName ="decimal(18, 2)")]
         [Range(1, 30000, ErrorMessage ="Please enter a price between 1 and 30000")]
         [Required(ErrorMessage ="Please enter a price.")]
         public decimal? Price { get; set; }

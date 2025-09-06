@@ -1,0 +1,40 @@
+﻿@page "/bikes"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using BikeStore.Models
+@using BikeStore.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<BikeStore.Data.BikeStoreContext> DbFactory
+
+<PageTitle>BookStore</PageTitle>
+
+<h1>List of Bikes</h1>
+
+<p>
+    <a href="bikes/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Bike">
+    <PropertyColumn Property="bike => bike.Manufacturer" />
+    <PropertyColumn Property="bike => bike.Model" />
+    <PropertyColumn Property="bike => bike.Year" />
+    <PropertyColumn Property="bike => bike.Price" />
+    <PropertyColumn Property="bike => bike.Rating" />
+
+    <TemplateColumn Context="bike">
+        <a href="@($"bikes/edit?bikeid={bike.BikeId}")">Edit</a> |
+        <a href="@($"bikes/details?bikeid={bike.BikeId}")">Details</a> |
+        <a href="@($"bikes/delete?bikeid={bike.BikeId}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private BikeStoreContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}
